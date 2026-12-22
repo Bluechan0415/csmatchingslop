@@ -741,67 +741,64 @@ body.overlay-open .topbar {
   margin: 1px 0;
 }
 
-.owner-crest {
+.owner-portrait {
   position: relative;
-  display: grid;
-  place-items: center;
-  width: clamp(84px, 8.4vw, 106px);
-  aspect-ratio: 1;
-  border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
-  border-radius: 50%;
-  background:
-    radial-gradient(circle at 35% 28%, color-mix(in srgb, var(--accent) 23%, #172018), #0d1410 66%);
-  box-shadow: inset 0 0 0 6px rgba(6, 10, 8, .55), 0 14px 35px -18px var(--accent), 0 0 30px -18px var(--accent);
-  transition: transform .32s var(--ease-out), opacity .22s ease;
+  flex: none;
+  width: clamp(168px, 13.8vw, 200px);
+  aspect-ratio: 5 / 4;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--accent) 62%, transparent);
+  border-radius: 11px;
+  background: #f3f2ee;
+  box-shadow: 0 18px 38px -22px var(--accent), 0 0 0 5px color-mix(in srgb, var(--accent) 8%, transparent), inset 0 0 0 1px rgba(255, 255, 255, .22);
+  isolation: isolate;
+  transition: transform .32s var(--ease-out), border-color .2s ease, box-shadow .25s ease;
 }
 
-.owner-crest::before {
+.owner-portrait::before {
   content: "";
   position: absolute;
-  inset: -7px;
-  border: 1px dashed color-mix(in srgb, var(--accent) 42%, transparent);
-  border-radius: 50%;
-  opacity: .7;
-}
-
-.owner-crest::after {
-  content: "";
-  position: absolute;
-  inset: 8px;
-  border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
-  border-radius: 50%;
-}
-
-.owner-tick {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 142%;
-  height: 1px;
-  z-index: -1;
-  transform: translate(-50%, -50%);
-  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--accent) 28%, transparent), transparent);
-}
-
-.owner-tick-v { transform: translate(-50%, -50%) rotate(90deg); }
-
-.owner-initials {
-  position: relative;
+  inset: 0;
   z-index: 1;
-  padding-top: 2px;
-  color: var(--accent);
-  font-family: var(--font-display);
-  font-size: clamp(31px, 3vw, 39px);
-  font-style: italic;
-  font-weight: 900;
-  line-height: 1;
-  letter-spacing: .01em;
-  text-shadow: 0 4px 22px color-mix(in srgb, var(--accent) 35%, transparent);
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(7, 12, 9, 0) 58%, rgba(7, 12, 9, .28) 100%);
+  transition: opacity .25s ease;
 }
+
+.owner-portrait::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(7, 12, 9, .34), rgba(7, 12, 9, .74));
+  opacity: 0;
+  transition: opacity .25s ease;
+}
+
+.owner-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 45%;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  transition: transform .36s var(--ease-out), filter .25s ease;
+}
+
+.photo-niko { object-position: 50% 42%; }
+.photo-karrigan { object-position: 50% 22%; }
+.photo-im { object-position: 56% 42%; }
+.photo-danking { object-position: 50% 24%; }
+
+.owner-card:not(.is-filled):hover .owner-photo { transform: scale(1.035); }
 
 .owner-drop-art {
   position: absolute;
   inset: 0;
+  z-index: 2;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -857,7 +854,9 @@ body.overlay-open .topbar {
 .owner-card.is-filled.is-drag-over .owner-status-dot { background: var(--danger); box-shadow: 0 0 8px var(--danger); }
 .owner-card.is-filled.is-drag-over .owner-name { color: var(--danger); }
 
-.owner-card.is-filled .owner-crest { opacity: 0; transform: scale(.8); }
+.owner-card.is-filled .owner-portrait::before { opacity: 0; }
+.owner-card.is-filled .owner-portrait::after { opacity: 1; }
+.owner-card.is-filled .owner-photo { filter: saturate(.82) brightness(.74); transform: scale(1.02); }
 .owner-card.is-filled .owner-drop-art { opacity: 1; transform: scale(1) translateY(0); }
 .owner-card.is-filled .owner-check { opacity: 1; transform: scale(1); }
 
@@ -934,7 +933,10 @@ body.overlay-open .topbar {
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 34%, transparent), inset 0 0 42px -26px var(--accent);
 }
 .owner-card.is-target:not(.is-filled)::after { height: 4px; }
-.owner-card.is-target:not(.is-filled) .owner-crest { transform: scale(1.04); }
+.owner-card.is-target:not(.is-filled) .owner-portrait {
+  border-color: var(--accent);
+  box-shadow: 0 18px 38px -18px var(--accent), 0 0 0 4px color-mix(in srgb, var(--accent) 14%, transparent);
+}
 .owner-card.is-target:not(.is-filled) .owner-name { color: var(--accent); }
 .owner-card.is-target:not(.is-filled) .owner-footer { color: var(--accent); }
 
@@ -947,7 +949,7 @@ body.overlay-open .topbar {
 
 .owner-card.is-drag-over:not(.is-filled)::before { opacity: 1; }
 .owner-card.is-drag-over:not(.is-filled)::after { height: 5px; }
-.owner-card.is-drag-over:not(.is-filled) .owner-crest { transform: scale(1.07); }
+.owner-card.is-drag-over:not(.is-filled) .owner-portrait { transform: scale(1.035); border-color: var(--accent); }
 .owner-card.is-drag-over:not(.is-filled) .owner-name { color: var(--accent); }
 .owner-card.is-drag-over:not(.is-filled) .owner-footer { color: var(--accent); border-top-color: color-mix(in srgb, var(--accent) 35%, transparent); }
 
@@ -1642,6 +1644,28 @@ body.suppress-hover .owner-card:not(.is-filled):not(.is-target):not(.is-drag-ove
 
 .pair-arrow { flex: none; color: rgba(255, 255, 255, .3); font-family: var(--font-mono); font-size: 10px; line-height: 1; }
 
+.pair-owner-wrap {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+
+.pair-avatar {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border: 1.5px solid color-mix(in srgb, var(--accent) 66%, transparent);
+  border-radius: 50%;
+  background: #f3f2ee;
+  object-fit: cover;
+  object-position: 50% 45%;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
 .pair-owner {
   flex: none;
   color: var(--accent);
@@ -2060,8 +2084,7 @@ body.suppress-hover .owner-card:not(.is-filled):not(.is-target):not(.is-drag-ove
   .board { margin-bottom: 22px; }
   .owner-card { height: clamp(300px, 36.8vh, 398px); padding: 17px 18px 15px; }
   .owner-topline { font-size: 10px; }
-  .owner-crest { width: clamp(116px, 11vw, 132px); }
-  .owner-initials { font-size: 46px; }
+  .owner-portrait { width: clamp(224px, 22vh, 244px); border-radius: 12px; }
   .owner-kicker { font-size: 10px; }
   .owner-name { font-size: 58px; }
   .owner-footer { min-height: 32px; padding-top: 9px; font-size: 10px; }
@@ -2083,8 +2106,7 @@ body.suppress-hover .owner-card:not(.is-filled):not(.is-target):not(.is-drag-ove
   .section-head { margin-bottom: 8px; }
   .board { margin-bottom: 12px; }
   .owner-card { height: clamp(252px, 34.5vh, 290px); padding: 12px 14px 10px; }
-  .owner-crest { width: 80px; }
-  .owner-initials { font-size: 30px; }
+  .owner-portrait { width: clamp(146px, 12vw, 180px); border-radius: 8px; }
   .owner-name { font-size: clamp(36px, 3.4vw, 44px); }
   .owner-footer { min-height: 25px; padding-top: 6px; }
   .gear-card { height: clamp(148px, 22vh, 176px); padding: 9px 12px 8px; }
@@ -2115,14 +2137,14 @@ body.suppress-hover .owner-card:not(.is-filled):not(.is-target):not(.is-drag-ove
   .section-sub { max-width: 46vw; }
   .owner-card { padding-right: 12px; padding-left: 12px; }
   .owner-footer { letter-spacing: .09em; font-size: 8px; }
+  .pairs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 /* Stacked scoreboard on shorter midsize screens needs slightly shorter cards
    so the complete board still fits in one view without scrolling. */
 @media (min-width: 761px) and (max-width: 1140px) and (max-height: 820px) {
   .owner-card { height: clamp(218px, 30vh, 246px); padding: 12px 14px 10px; }
-  .owner-crest { width: 80px; }
-  .owner-initials { font-size: 30px; }
+  .owner-portrait { width: clamp(126px, 14vw, 150px); border-radius: 8px; }
   .owner-name { font-size: clamp(36px, 3.9vw, 42px); }
   .owner-footer { min-height: 25px; padding-top: 6px; }
   .gear-card { height: clamp(136px, 19vh, 152px); padding: 9px 12px 8px; }
@@ -2137,11 +2159,8 @@ body.suppress-hover .owner-card:not(.is-filled):not(.is-target):not(.is-drag-ove
    instead of squeezing four tall cards across a narrow portrait screen. */
 @media (min-width: 761px) and (max-width: 900px) and (min-height: 980px) {
   .owners { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-  .owner-card { height: 176px; padding: 11px 14px 9px; }
-  .owner-crest { width: 68px; }
-  .owner-crest::before { inset: -5px; }
-  .owner-crest::after { inset: 6px; }
-  .owner-initials { font-size: 27px; }
+  .owner-card { height: 188px; padding: 11px 14px 9px; }
+  .owner-portrait { width: 118px; border-radius: 8px; }
   .owner-kicker { display: none; }
   .owner-name { font-size: 38px; }
   .owner-footer { min-height: 24px; padding-top: 5px; }
@@ -2237,14 +2256,11 @@ body.suppress-hover .owner-card:not(.is-filled):not(.is-target):not(.is-drag-ove
   .owner-status { gap: 4px; }
   .owner-status-dot { width: 4px; height: 4px; }
   .owner-visual { margin: 0; }
-  .owner-crest {
-    width: 54px;
-    border-color: color-mix(in srgb, var(--accent) 62%, transparent);
-    box-shadow: inset 0 0 0 4px rgba(6, 10, 8, .55), 0 8px 24px -14px var(--accent);
+  .owner-portrait {
+    width: clamp(84px, 24vw, 100px);
+    border-radius: 8px;
+    box-shadow: 0 10px 24px -16px var(--accent), 0 0 0 3px color-mix(in srgb, var(--accent) 8%, transparent);
   }
-  .owner-crest::before { inset: -4px; }
-  .owner-crest::after { inset: 5px; }
-  .owner-initials { font-size: 22px; }
   .owner-drop-art > svg { width: 92%; max-width: 148px; }
   .owner-check { top: 0; right: 2%; width: 21px; height: 21px; }
   .owner-check svg { width: 11px; height: 11px; }
@@ -2302,8 +2318,11 @@ body.suppress-hover .owner-card:not(.is-filled):not(.is-target):not(.is-drag-ove
   .pair { gap: 5px; padding: 7px 8px 7px; }
   .pair-gear { height: 35px; }
   .pair-gear-name { font-size: 8.5px; letter-spacing: .02em; }
-  .pair-arrow { font-size: 9px; }
-  .pair-owner { font-size: 18px; }
+  .pair-text { gap: 4px; }
+  .pair-arrow { display: none; }
+  .pair-owner-wrap { gap: 3px; }
+  .pair-avatar { width: 16px; height: 16px; border-width: 1px; }
+  .pair-owner { font-size: 17.5px; }
 
   .rules { grid-template-columns: 1fr; gap: 5px; margin-bottom: 12px; }
   .rule { align-items: baseline; gap: 7px; padding: 6px 8px; }
@@ -2347,7 +2366,6 @@ body.suppress-hover .owner-card:not(.is-filled):not(.is-target):not(.is-drag-ove
   .stage { padding-right: 11px; padding-left: 11px; }
   .owner-card { height: 124px; padding-top: 8px; padding-bottom: 7px; }
   .owner-name { font-size: 29px; }
-  .owner-crest { width: 49px; }
   .gear-card { height: 90px; padding: 7px 8px 6px; }
   .gear-name { font-size: 19px; }
   .eyebrow { font-size: 7.6px; letter-spacing: .08em; }
@@ -2366,7 +2384,13 @@ body.suppress-hover .owner-card:not(.is-filled):not(.is-target):not(.is-drag-ove
   .pair-text { gap: 3px; }
   .pair-gear-name { flex: 0 1 auto; overflow: visible; font-size: 7.2px; letter-spacing: .01em; }
   .pair-arrow { display: none; }
+  .pair-owner-wrap { gap: 3px; }
+  .pair-avatar { width: 16px; height: 16px; }
   .pair-owner { font-size: 16.5px; }
+}
+
+@media (max-width: 340px) {
+  .pair-avatar { display: none; }
 }
 
 /* Short mobile screens: trim vertical padding and card height so the whole
@@ -2376,8 +2400,7 @@ body.suppress-hover .owner-card:not(.is-filled):not(.is-target):not(.is-drag-ove
   .hero-title { font-size: 28px; }
   .scoreboard { gap: 7px; padding-bottom: 8px; }
   .owner-card { height: 116px; padding-top: 8px; padding-bottom: 7px; }
-  .owner-crest { width: 48px; }
-  .owner-initials { font-size: 20px; }
+  .owner-portrait { width: 80px; border-radius: 6px; }
   .owner-name { font-size: 29px; }
   .gear-card { height: 84px; padding-top: 7px; padding-bottom: 6px; }
   .gear-name { font-size: 20px; }
@@ -2419,10 +2442,7 @@ body.suppress-hover .owner-card:not(.is-filled):not(.is-target):not(.is-drag-ove
   .board { margin-bottom: 6px; }
   .owner-card { height: 102px; padding: 6px 8px 6px; }
   .owner-topline { font-size: 7.2px; letter-spacing: .05em; }
-  .owner-crest { width: 42px; box-shadow: inset 0 0 0 3px rgba(6, 10, 8, .55), 0 6px 18px -12px var(--accent); }
-  .owner-crest::before { inset: -3px; }
-  .owner-crest::after { inset: 4px; }
-  .owner-initials { font-size: 19px; }
+  .owner-portrait { width: 68px; border-radius: 6px; box-shadow: 0 8px 18px -14px var(--accent), 0 0 0 2px color-mix(in srgb, var(--accent) 8%, transparent); }
   .owner-drop-art > svg { max-width: 128px; }
   .owner-check { width: 18px; height: 18px; }
   .owner-check svg { width: 9px; height: 9px; }

@@ -2,9 +2,9 @@
   "suite": "gear-drop-smoke",
   "task": "task-1",
   "tree": "tree-3ac03f04241af8d4",
-  "startedAt": "2026-12-22T15:25:08.299Z",
-  "finishedAt": "2026-12-22T15:25:49.530Z",
-  "durationMs": 41231,
+  "startedAt": "2026-12-22T16:37:03.842Z",
+  "finishedAt": "2026-12-22T16:37:45.984Z",
+  "durationMs": 42142,
   "baseUrl": "http://127.0.0.1:4183/",
   "browser": {
     "executable": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
@@ -17,15 +17,15 @@
     "tests": 20,
     "passed": 20,
     "failed": 0,
-    "checks": 2474
+    "checks": 2490
   },
   "tests": [
     {
       "name": "Brief shows exact gear→owner mappings and Start button works",
       "status": "passed",
       "attempts": 1,
-      "checks": 90,
-      "durationMs": 748,
+      "checks": 94,
+      "durationMs": 769,
       "error": null,
       "details": {}
     },
@@ -33,8 +33,8 @@
       "name": "Start shows 60.0s clock, four gear cards and four owners with correct mapping data",
       "status": "passed",
       "attempts": 1,
-      "checks": 123,
-      "durationMs": 1617,
+      "checks": 125,
+      "durationMs": 1453,
       "error": null,
       "details": {}
     },
@@ -43,7 +43,7 @@
       "status": "passed",
       "attempts": 1,
       "checks": 330,
-      "durationMs": 2892,
+      "durationMs": 3181,
       "error": null,
       "details": {}
     },
@@ -52,7 +52,7 @@
       "status": "passed",
       "attempts": 1,
       "checks": 101,
-      "durationMs": 1240,
+      "durationMs": 1218,
       "error": null,
       "details": {}
     },
@@ -61,7 +61,7 @@
       "status": "passed",
       "attempts": 1,
       "checks": 168,
-      "durationMs": 4069,
+      "durationMs": 4052,
       "error": null,
       "details": {}
     },
@@ -70,7 +70,7 @@
       "status": "passed",
       "attempts": 1,
       "checks": 118,
-      "durationMs": 524,
+      "durationMs": 506,
       "error": null,
       "details": {}
     },
@@ -78,8 +78,8 @@
       "name": "Timer expiry: results dialog with correct stats/rating; new best persisted to localStorage and restored after reload",
       "status": "passed",
       "attempts": 1,
-      "checks": 131,
-      "durationMs": 2657,
+      "checks": 133,
+      "durationMs": 2638,
       "error": null,
       "details": {}
     },
@@ -87,8 +87,8 @@
       "name": "Run It Back restarts with a full 60s clock and zero score; Match Brief returns to brief; best score survives both",
       "status": "passed",
       "attempts": 1,
-      "checks": 216,
-      "durationMs": 2306,
+      "checks": 222,
+      "durationMs": 2378,
       "error": null,
       "details": {}
     },
@@ -97,7 +97,7 @@
       "status": "passed",
       "attempts": 1,
       "checks": 70,
-      "durationMs": 1735,
+      "durationMs": 1760,
       "error": null,
       "details": {}
     },
@@ -105,8 +105,8 @@
       "name": "Pause via Dossier button freezes the clock (and the transition); Resume button continues from the frozen time",
       "status": "passed",
       "attempts": 1,
-      "checks": 90,
-      "durationMs": 1685,
+      "checks": 92,
+      "durationMs": 1725,
       "error": null,
       "details": {}
     },
@@ -115,7 +115,7 @@
       "status": "passed",
       "attempts": 1,
       "checks": 76,
-      "durationMs": 1452,
+      "durationMs": 1471,
       "error": null,
       "details": {}
     },
@@ -124,7 +124,7 @@
       "status": "passed",
       "attempts": 1,
       "checks": 65,
-      "durationMs": 1178,
+      "durationMs": 1224,
       "error": null,
       "details": {}
     },
@@ -133,7 +133,7 @@
       "status": "passed",
       "attempts": 1,
       "checks": 89,
-      "durationMs": 2185,
+      "durationMs": 1859,
       "error": null,
       "details": {}
     },
@@ -142,7 +142,7 @@
       "status": "passed",
       "attempts": 1,
       "checks": 61,
-      "durationMs": 1201,
+      "durationMs": 1215,
       "error": null,
       "details": {}
     },
@@ -151,7 +151,7 @@
       "status": "passed",
       "attempts": 1,
       "checks": 41,
-      "durationMs": 1178,
+      "durationMs": 1191,
       "error": null,
       "details": {}
     },
@@ -160,7 +160,7 @@
       "status": "passed",
       "attempts": 1,
       "checks": 104,
-      "durationMs": 1742,
+      "durationMs": 1757,
       "error": null,
       "details": {}
     },
@@ -169,7 +169,7 @@
       "status": "passed",
       "attempts": 1,
       "checks": 86,
-      "durationMs": 1500,
+      "durationMs": 1520,
       "error": null,
       "details": {}
     },
@@ -178,7 +178,7 @@
       "status": "passed",
       "attempts": 1,
       "checks": 80,
-      "durationMs": 1506,
+      "durationMs": 1488,
       "error": null,
       "details": {}
     },
@@ -187,7 +187,7 @@
       "status": "passed",
       "attempts": 1,
       "checks": 258,
-      "durationMs": 4072,
+      "durationMs": 5038,
       "error": null,
       "details": {
         "mobileBriefOverflow": {
@@ -210,20 +210,20 @@
             }
           },
           {
-            "selector": "#gearTray .gear-card[data-gear=\"ak\"]",
+            "selector": "#gearTray .gear-card[data-gear=\"scout\"]",
             "fullyVisible": true,
             "box": {
               "x": 14,
               "y": 691,
-              "w": 177,
+              "w": 176,
               "h": 98
             }
           },
           {
-            "selector": "#owners .owner-card[data-owner=\"im\"]",
+            "selector": "#owners .owner-card[data-owner=\"danking\"]",
             "fullyVisible": true,
             "box": {
-              "x": 14,
+              "x": 199,
               "y": 408,
               "w": 177,
               "h": 138
@@ -280,7 +280,7 @@
             }
           },
           {
-            "selector": "#gearTray .gear-card[data-gear=\"scout\"]",
+            "selector": "#gearTray .gear-card[data-gear=\"deagle\"]",
             "fullyVisible": true,
             "box": {
               "x": 199,
@@ -290,30 +290,10 @@
             }
           },
           {
-            "selector": "#owners .owner-card[data-owner=\"niko\"]",
+            "selector": "#owners .owner-card[data-owner=\"im\"]",
             "fullyVisible": true,
             "box": {
               "x": 14,
-              "y": 261,
-              "w": 177,
-              "h": 138
-            }
-          },
-          {
-            "selector": "#gearTray .gear-card[data-gear=\"scout\"]",
-            "fullyVisible": true,
-            "box": {
-              "x": 199,
-              "y": 582,
-              "w": 177,
-              "h": 98
-            }
-          },
-          {
-            "selector": "#owners .owner-card[data-owner=\"danking\"]",
-            "fullyVisible": true,
-            "box": {
-              "x": 199,
               "y": 407,
               "w": 177,
               "h": 138
@@ -323,8 +303,8 @@
             "selector": "#gearTray .gear-card[data-gear=\"deagle\"]",
             "fullyVisible": true,
             "box": {
-              "x": 14,
-              "y": 584,
+              "x": 199,
+              "y": 582,
               "w": 177,
               "h": 98
             }
@@ -334,7 +314,27 @@
             "fullyVisible": true,
             "box": {
               "x": 14,
-              "y": 263,
+              "y": 262,
+              "w": 177,
+              "h": 138
+            }
+          },
+          {
+            "selector": "#gearTray .gear-card[data-gear=\"ak\"]",
+            "fullyVisible": true,
+            "box": {
+              "x": 14,
+              "y": 584,
+              "w": 177,
+              "h": 98
+            }
+          },
+          {
+            "selector": "#owners .owner-card[data-owner=\"im\"]",
+            "fullyVisible": true,
+            "box": {
+              "x": 14,
+              "y": 408,
               "w": 177,
               "h": 138
             }
@@ -381,7 +381,7 @@
       "status": "passed",
       "attempts": 1,
       "checks": 177,
-      "durationMs": 5284,
+      "durationMs": 5257,
       "error": null,
       "details": {
         "1440x900": {

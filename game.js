@@ -20,10 +20,10 @@
   const STORAGE_MUTED = 'geardrop.muted.v1';
 
   const OWNERS = [
-    { id: 'niko', name: 'niko', initials: 'NK', gear: 'deagle', accent: '#ffb347', accentWash: 'rgba(255,179,71,.14)' },
-    { id: 'karrigan', name: 'karrigan', initials: 'KR', gear: 'smoke', accent: '#5bd6c8', accentWash: 'rgba(91,214,200,.14)' },
-    { id: 'im', name: 'im', initials: 'IM', gear: 'ak', accent: '#a7b3ff', accentWash: 'rgba(167,179,255,.14)' },
-    { id: 'danking', name: 'danking', initials: 'DK', gear: 'scout', accent: '#ff8b9e', accentWash: 'rgba(255,139,158,.14)' }
+    { id: 'niko', name: 'niko', gear: 'deagle', photo: 'assets/players/niko.png', photoAlt: 'niko portrait — shrimp body with niko\u2019s face', accent: '#ffb347', accentWash: 'rgba(255,179,71,.14)' },
+    { id: 'karrigan', name: 'karrigan', gear: 'smoke', photo: 'assets/players/karrigan.png', photoAlt: 'karrigan portrait — ambulance with karrigan\u2019s face', accent: '#5bd6c8', accentWash: 'rgba(91,214,200,.14)' },
+    { id: 'im', name: 'im', gear: 'ak', photo: 'assets/players/im.png', photoAlt: 'im portrait — illustrated esports warrior', accent: '#a7b3ff', accentWash: 'rgba(167,179,255,.14)' },
+    { id: 'danking', name: 'danking', gear: 'scout', photo: 'assets/players/danking.png', photoAlt: 'danking portrait — team jersey headshot', accent: '#ff8b9e', accentWash: 'rgba(255,139,158,.14)' }
   ];
 
   const GEAR = [
@@ -397,13 +397,12 @@
             '<span class="owner-status"><span class="owner-status-dot"></span><span class="owner-status-text">READY</span></span>' +
           '</div>' +
           '<div class="owner-visual">' +
-            '<div class="owner-crest" aria-hidden="true">' +
-              '<span class="owner-tick"></span><span class="owner-tick owner-tick-v"></span>' +
-              '<span class="owner-initials">' + owner.initials + '</span>' +
-            '</div>' +
-            '<div class="owner-drop-art" aria-hidden="true">' +
-              gearSvg(owner.gear, 'owner-art') +
-              '<span class="owner-check">' + ICONS.check + '</span>' +
+            '<div class="owner-portrait" data-owner="' + owner.id + '">' +
+              '<img class="owner-photo photo-' + owner.id + '" src="' + owner.photo + '" alt="' + owner.photoAlt + '" draggable="false">' +
+              '<div class="owner-drop-art" aria-hidden="true">' +
+                gearSvg(owner.gear, 'owner-art') +
+                '<span class="owner-check">' + ICONS.check + '</span>' +
+              '</div>' +
             '</div>' +
           '</div>' +
           '<div class="owner-name-wrap">' +
@@ -1217,7 +1216,10 @@
           '<div class="pair-text" aria-hidden="true">' +
             '<span class="pair-gear-name">' + gear.name + '</span>' +
             '<span class="pair-arrow">→</span>' +
-            '<span class="pair-owner">' + owner.name + '</span>' +
+            '<span class="pair-owner-wrap">' +
+              '<img class="pair-avatar photo-' + owner.id + '" src="' + owner.photo + '" alt="" draggable="false">' +
+              '<span class="pair-owner">' + owner.name + '</span>' +
+            '</span>' +
           '</div>' +
         '</div>'
       );

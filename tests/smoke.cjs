@@ -331,6 +331,10 @@ async function modalPairs(page) {
     gear: (node.querySelector('.pair-gear-name') || {}).textContent || '',
     owner: (node.querySelector('.pair-owner') || {}).textContent || '',
     arrow: (node.querySelector('.pair-arrow') || {}).textContent || '',
+    avatar: (() => {
+      const img = node.querySelector('.pair-avatar');
+      return img ? { src: img.getAttribute('src'), loaded: img.complete && img.naturalWidth > 0 } : null;
+    })(),
     label: node.getAttribute('aria-label'),
     role: node.getAttribute('role')
   })));
@@ -345,6 +349,13 @@ async function expectExactPairs(t, page, where) {
   t.eq(pairs.map((p) => p.label), pairs.map((p) => `${p.gear.trim()} goes to ${p.owner.trim()}`), `${where}: pair aria-labels name the exact displayed pairing`);
   t.eq(pairs.map((p) => `${p.gear.trim()} goes to ${p.owner.trim()}`).sort(), BRIEF_PAIRS.map(([gear, owner]) => `${gear} goes to ${owner}`).sort(), `${where}: pair aria-labels carry the exact mappings`);
   t.eq(pairs.map((p) => p.role), ['group', 'group', 'group', 'group'], `${where}: pair roles`);
+  t.eq(pairs.map((p) => p.owner.trim() + ':' + (p.avatar ? p.avatar.src : '')).sort(), [
+    'danking:assets/players/danking.png',
+    'im:assets/players/im.png',
+    'karrigan:assets/players/karrigan.png',
+    'niko:assets/players/niko.png'
+  ], `${where}: dossier avatar photos match their owners`);
+  t.eq(pairs.map((p) => !!(p.avatar && p.avatar.loaded)), [true, true, true, true], `${where}: all dossier avatar photos loaded`);
 }
 
 async function expectTrayMatchesState(t, page, s, label) {
@@ -384,12 +395,23 @@ async function expectOwners(t, page, label) {
     owner: node.dataset.owner,
     gear: node.dataset.gear,
     role: node.getAttribute('role'),
-    name: (node.querySelector('.owner-name') || {}).textContent || ''
+    name: (node.querySelector('.owner-name') || {}).textContent || '',
+    photo: (() => {
+      const img = node.querySelector('.owner-portrait .owner-photo');
+      return img ? { src: img.getAttribute('src'), loaded: img.complete && img.naturalWidth > 0 } : null;
+    })()
   })));
   t.eq(owners.map((o) => o.owner), OWNER_IDS, `${label}: four owners rendered in order`);
   t.eq(owners.map((o) => o.gear), OWNER_IDS.map((id) => OWNER_TO_GEAR[id]), `${label}: owner cards carry the mapped gear`);
   t.eq(owners.map((o) => o.name.trim()), OWNER_IDS, `${label}: owner names visible`);
   t.eq(owners.map((o) => o.role), ['button', 'button', 'button', 'button'], `${label}: owner cards have button role`);
+  t.eq(owners.map((o) => o.owner + ':' + (o.photo ? o.photo.src : '')), [
+    'niko:assets/players/niko.png',
+    'karrigan:assets/players/karrigan.png',
+    'im:assets/players/im.png',
+    'danking:assets/players/danking.png'
+  ], `${label}: each owner card shows their assigned photo`);
+  t.eq(owners.map((o) => !!(o.photo && o.photo.loaded)), [true, true, true, true], `${label}: all owner photos loaded`);
   return owners;
 }
 
