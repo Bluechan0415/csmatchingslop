@@ -1,0 +1,614 @@
+{
+  "suite": "gear-drop-smoke",
+  "task": "task-1",
+  "tree": "tree-3ac03f04241af8d4",
+  "startedAt": "2026-12-22T15:25:08.299Z",
+  "finishedAt": "2026-12-22T15:25:49.530Z",
+  "durationMs": 41231,
+  "baseUrl": "http://127.0.0.1:4183/",
+  "browser": {
+    "executable": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "engine": "chromium (playwright-core)",
+    "playwright": "1.66.1",
+    "headless": true
+  },
+  "fakeClock": true,
+  "totals": {
+    "tests": 20,
+    "passed": 20,
+    "failed": 0,
+    "checks": 2474
+  },
+  "tests": [
+    {
+      "name": "Brief shows exact gear→owner mappings and Start button works",
+      "status": "passed",
+      "attempts": 1,
+      "checks": 90,
+      "durationMs": 748,
+      "error": null,
+      "details": {}
+    },
+    {
+      "name": "Start shows 60.0s clock, four gear cards and four owners with correct mapping data",
+      "status": "passed",
+      "attempts": 1,
+      "checks": 123,
+      "durationMs": 1617,
+      "error": null,
+      "details": {}
+    },
+    {
+      "name": "Mouse drag: all four correct pairings score +100 each, wave bonus +50, score 450, wave advances with reshuffled fresh tray",
+      "status": "passed",
+      "attempts": 1,
+      "checks": 330,
+      "durationMs": 2892,
+      "error": null,
+      "details": {}
+    },
+    {
+      "name": "Mouse drag to wrong owner: −3s, no score, error toast, owner feedback clears, retry works",
+      "status": "passed",
+      "attempts": 1,
+      "checks": 101,
+      "durationMs": 1240,
+      "error": null,
+      "details": {}
+    },
+    {
+      "name": "Tap-to-select flow: select gear, tap correct owner scores; wrong owner penalises; toggling and no-selection info toast",
+      "status": "passed",
+      "attempts": 1,
+      "checks": 168,
+      "durationMs": 4069,
+      "error": null,
+      "details": {}
+    },
+    {
+      "name": "Keyboard-only: Enter selects gear and auto-focuses first open owner; arrow keys move (skipping filled); Enter delivers; full wave clears",
+      "status": "passed",
+      "attempts": 1,
+      "checks": 118,
+      "durationMs": 524,
+      "error": null,
+      "details": {}
+    },
+    {
+      "name": "Timer expiry: results dialog with correct stats/rating; new best persisted to localStorage and restored after reload",
+      "status": "passed",
+      "attempts": 1,
+      "checks": 131,
+      "durationMs": 2657,
+      "error": null,
+      "details": {}
+    },
+    {
+      "name": "Run It Back restarts with a full 60s clock and zero score; Match Brief returns to brief; best score survives both",
+      "status": "passed",
+      "attempts": 1,
+      "checks": 216,
+      "durationMs": 2306,
+      "error": null,
+      "details": {}
+    },
+    {
+      "name": "Existing higher best score (seeded via localStorage) is shown on brief and preserved through a lower-scoring match + reload",
+      "status": "passed",
+      "attempts": 1,
+      "checks": 70,
+      "durationMs": 1735,
+      "error": null,
+      "details": {}
+    },
+    {
+      "name": "Pause via Dossier button freezes the clock (and the transition); Resume button continues from the frozen time",
+      "status": "passed",
+      "attempts": 1,
+      "checks": 90,
+      "durationMs": 1685,
+      "error": null,
+      "details": {}
+    },
+    {
+      "name": "D key pauses and freezes time; Escape resumes; D pauses again and D resumes; selected gear cleared on pause; play continues afterwards",
+      "status": "passed",
+      "attempts": 1,
+      "checks": 76,
+      "durationMs": 1452,
+      "error": null,
+      "details": {}
+    },
+    {
+      "name": "visibilitychange auto-pauses when document becomes hidden, stays paused when visible again, resumes on D; no effect in brief/results",
+      "status": "passed",
+      "attempts": 1,
+      "checks": 65,
+      "durationMs": 1178,
+      "error": null,
+      "details": {}
+    },
+    {
+      "name": "Pause during wave-clear transition (Dossier): transition timing freezes, completes once after resume, no double advance",
+      "status": "passed",
+      "attempts": 1,
+      "checks": 89,
+      "durationMs": 2185,
+      "error": null,
+      "details": {}
+    },
+    {
+      "name": "Pressing D mid-drag cancels the drag without a drop; releasing over the owner while paused does nothing; resume allows normal delivery",
+      "status": "passed",
+      "attempts": 1,
+      "checks": 61,
+      "durationMs": 1201,
+      "error": null,
+      "details": {}
+    },
+    {
+      "name": "Pause near expiry: huge time jump while paused does not expire the match; it expires shortly after resume",
+      "status": "passed",
+      "attempts": 1,
+      "checks": 41,
+      "durationMs": 1178,
+      "error": null,
+      "details": {}
+    },
+    {
+      "name": "Wrong drop with 4s left leaves ~1s and keeps playing, then expires naturally; wrong drop under 3s left ends the match immediately via the penalty",
+      "status": "passed",
+      "attempts": 1,
+      "checks": 104,
+      "durationMs": 1742,
+      "error": null,
+      "details": {}
+    },
+    {
+      "name": "Drag release outside any owner and Escape mid-drag snap back with no score/penalty; sub-threshold movement is a select click; Escape clears selection",
+      "status": "passed",
+      "attempts": 1,
+      "checks": 86,
+      "durationMs": 1500,
+      "error": null,
+      "details": {}
+    },
+    {
+      "name": "Multiple wrong drops stack −3s each with no score change; correct drop afterwards leaves the clock unchanged",
+      "status": "passed",
+      "attempts": 1,
+      "checks": 80,
+      "durationMs": 1506,
+      "error": null,
+      "details": {}
+    },
+    {
+      "name": "Mobile touch 390x844: touch drag correct/wrong, touch tap-to-select, full touch wave clear, no horizontal overflow",
+      "status": "passed",
+      "attempts": 1,
+      "checks": 258,
+      "durationMs": 4072,
+      "error": null,
+      "details": {
+        "mobileBriefOverflow": {
+          "innerWidth": 390,
+          "docClientWidth": 390,
+          "docScrollWidth": 390,
+          "bodyClientWidth": 390,
+          "bodyScrollWidth": 390,
+          "scrollX": 0
+        },
+        "touchTapLog": [
+          {
+            "selector": "#modal [data-action=\"start\"]",
+            "fullyVisible": true,
+            "box": {
+              "x": 28,
+              "y": 701,
+              "w": 334,
+              "h": 50
+            }
+          },
+          {
+            "selector": "#gearTray .gear-card[data-gear=\"ak\"]",
+            "fullyVisible": true,
+            "box": {
+              "x": 14,
+              "y": 691,
+              "w": 177,
+              "h": 98
+            }
+          },
+          {
+            "selector": "#owners .owner-card[data-owner=\"im\"]",
+            "fullyVisible": true,
+            "box": {
+              "x": 14,
+              "y": 408,
+              "w": 177,
+              "h": 138
+            }
+          },
+          {
+            "selector": "#gearTray .gear-card[data-gear=\"smoke\"]",
+            "fullyVisible": true,
+            "box": {
+              "x": 199,
+              "y": 690,
+              "w": 177,
+              "h": 98
+            }
+          },
+          {
+            "selector": "#owners .owner-card[data-owner=\"niko\"]",
+            "fullyVisible": true,
+            "box": {
+              "x": 14,
+              "y": 262,
+              "w": 177,
+              "h": 138
+            }
+          },
+          {
+            "selector": "#owners .owner-card[data-owner=\"karrigan\"]",
+            "fullyVisible": true,
+            "box": {
+              "x": 199,
+              "y": 262,
+              "w": 177,
+              "h": 138
+            }
+          },
+          {
+            "selector": "#gearTray .gear-card[data-gear=\"smoke\"]",
+            "fullyVisible": true,
+            "box": {
+              "x": 199,
+              "y": 690,
+              "w": 177,
+              "h": 98
+            }
+          },
+          {
+            "selector": "#owners .owner-card[data-owner=\"karrigan\"]",
+            "fullyVisible": true,
+            "box": {
+              "x": 199,
+              "y": 262,
+              "w": 177,
+              "h": 138
+            }
+          },
+          {
+            "selector": "#gearTray .gear-card[data-gear=\"scout\"]",
+            "fullyVisible": true,
+            "box": {
+              "x": 199,
+              "y": 584,
+              "w": 177,
+              "h": 98
+            }
+          },
+          {
+            "selector": "#owners .owner-card[data-owner=\"niko\"]",
+            "fullyVisible": true,
+            "box": {
+              "x": 14,
+              "y": 261,
+              "w": 177,
+              "h": 138
+            }
+          },
+          {
+            "selector": "#gearTray .gear-card[data-gear=\"scout\"]",
+            "fullyVisible": true,
+            "box": {
+              "x": 199,
+              "y": 582,
+              "w": 177,
+              "h": 98
+            }
+          },
+          {
+            "selector": "#owners .owner-card[data-owner=\"danking\"]",
+            "fullyVisible": true,
+            "box": {
+              "x": 199,
+              "y": 407,
+              "w": 177,
+              "h": 138
+            }
+          },
+          {
+            "selector": "#gearTray .gear-card[data-gear=\"deagle\"]",
+            "fullyVisible": true,
+            "box": {
+              "x": 14,
+              "y": 584,
+              "w": 177,
+              "h": 98
+            }
+          },
+          {
+            "selector": "#owners .owner-card[data-owner=\"niko\"]",
+            "fullyVisible": true,
+            "box": {
+              "x": 14,
+              "y": 263,
+              "w": 177,
+              "h": 138
+            }
+          },
+          {
+            "selector": "#dossierBtn",
+            "fullyVisible": true,
+            "box": {
+              "x": 237,
+              "y": 7,
+              "w": 88,
+              "h": 44
+            }
+          }
+        ],
+        "mobilePlayingOverflow": {
+          "innerWidth": 390,
+          "docClientWidth": 390,
+          "docScrollWidth": 390,
+          "bodyClientWidth": 390,
+          "bodyScrollWidth": 390,
+          "scrollX": 0
+        },
+        "mobileWave2Overflow": {
+          "innerWidth": 390,
+          "docClientWidth": 390,
+          "docScrollWidth": 390,
+          "bodyClientWidth": 390,
+          "bodyScrollWidth": 390,
+          "scrollX": 0
+        },
+        "mobilePausedOverflow": {
+          "innerWidth": 390,
+          "docClientWidth": 390,
+          "docScrollWidth": 390,
+          "bodyClientWidth": 390,
+          "bodyScrollWidth": 390,
+          "scrollX": 0
+        }
+      }
+    },
+    {
+      "name": "No horizontal scroll or off-screen overflow at 1440x900, 1366x768 and 390x844 (brief, playing, paused, results) and no console/page errors",
+      "status": "passed",
+      "attempts": 1,
+      "checks": 177,
+      "durationMs": 5284,
+      "error": null,
+      "details": {
+        "1440x900": {
+          "overflow": {
+            "viewport": "1440x900",
+            "brief": {
+              "innerWidth": 1440,
+              "docClientWidth": 1440,
+              "docScrollWidth": 1440,
+              "bodyClientWidth": 1440,
+              "bodyScrollWidth": 1440,
+              "scrollX": 0
+            },
+            "playing": {
+              "innerWidth": 1440,
+              "docClientWidth": 1440,
+              "docScrollWidth": 1440,
+              "bodyClientWidth": 1440,
+              "bodyScrollWidth": 1440,
+              "scrollX": 0
+            },
+            "paused": {
+              "innerWidth": 1440,
+              "docClientWidth": 1440,
+              "docScrollWidth": 1440,
+              "bodyClientWidth": 1440,
+              "bodyScrollWidth": 1440,
+              "scrollX": 0
+            },
+            "results": {
+              "innerWidth": 1440,
+              "docClientWidth": 1440,
+              "docScrollWidth": 1440,
+              "bodyClientWidth": 1440,
+              "bodyScrollWidth": 1440,
+              "scrollX": 0
+            }
+          },
+          "consoleErrors": [],
+          "pageErrors": []
+        },
+        "1366x768": {
+          "overflow": {
+            "viewport": "1366x768",
+            "brief": {
+              "innerWidth": 1366,
+              "docClientWidth": 1366,
+              "docScrollWidth": 1366,
+              "bodyClientWidth": 1366,
+              "bodyScrollWidth": 1366,
+              "scrollX": 0
+            },
+            "playing": {
+              "innerWidth": 1366,
+              "docClientWidth": 1366,
+              "docScrollWidth": 1366,
+              "bodyClientWidth": 1366,
+              "bodyScrollWidth": 1366,
+              "scrollX": 0
+            },
+            "paused": {
+              "innerWidth": 1366,
+              "docClientWidth": 1366,
+              "docScrollWidth": 1366,
+              "bodyClientWidth": 1366,
+              "bodyScrollWidth": 1366,
+              "scrollX": 0
+            },
+            "results": {
+              "innerWidth": 1366,
+              "docClientWidth": 1366,
+              "docScrollWidth": 1366,
+              "bodyClientWidth": 1366,
+              "bodyScrollWidth": 1366,
+              "scrollX": 0
+            }
+          },
+          "consoleErrors": [],
+          "pageErrors": []
+        },
+        "390x844": {
+          "overflow": {
+            "viewport": "390x844",
+            "brief": {
+              "innerWidth": 390,
+              "docClientWidth": 390,
+              "docScrollWidth": 390,
+              "bodyClientWidth": 390,
+              "bodyScrollWidth": 390,
+              "scrollX": 0
+            },
+            "playing": {
+              "innerWidth": 390,
+              "docClientWidth": 390,
+              "docScrollWidth": 390,
+              "bodyClientWidth": 390,
+              "bodyScrollWidth": 390,
+              "scrollX": 0
+            },
+            "paused": {
+              "innerWidth": 390,
+              "docClientWidth": 390,
+              "docScrollWidth": 390,
+              "bodyClientWidth": 390,
+              "bodyScrollWidth": 390,
+              "scrollX": 0
+            },
+            "results": {
+              "innerWidth": 390,
+              "docClientWidth": 390,
+              "docScrollWidth": 390,
+              "bodyClientWidth": 390,
+              "bodyScrollWidth": 390,
+              "scrollX": 0
+            }
+          },
+          "consoleErrors": [],
+          "pageErrors": []
+        },
+        "viewportsChecked": [
+          {
+            "viewport": "1440x900",
+            "brief": {
+              "innerWidth": 1440,
+              "docClientWidth": 1440,
+              "docScrollWidth": 1440,
+              "bodyClientWidth": 1440,
+              "bodyScrollWidth": 1440,
+              "scrollX": 0
+            },
+            "playing": {
+              "innerWidth": 1440,
+              "docClientWidth": 1440,
+              "docScrollWidth": 1440,
+              "bodyClientWidth": 1440,
+              "bodyScrollWidth": 1440,
+              "scrollX": 0
+            },
+            "paused": {
+              "innerWidth": 1440,
+              "docClientWidth": 1440,
+              "docScrollWidth": 1440,
+              "bodyClientWidth": 1440,
+              "bodyScrollWidth": 1440,
+              "scrollX": 0
+            },
+            "results": {
+              "innerWidth": 1440,
+              "docClientWidth": 1440,
+              "docScrollWidth": 1440,
+              "bodyClientWidth": 1440,
+              "bodyScrollWidth": 1440,
+              "scrollX": 0
+            }
+          },
+          {
+            "viewport": "1366x768",
+            "brief": {
+              "innerWidth": 1366,
+              "docClientWidth": 1366,
+              "docScrollWidth": 1366,
+              "bodyClientWidth": 1366,
+              "bodyScrollWidth": 1366,
+              "scrollX": 0
+            },
+            "playing": {
+              "innerWidth": 1366,
+              "docClientWidth": 1366,
+              "docScrollWidth": 1366,
+              "bodyClientWidth": 1366,
+              "bodyScrollWidth": 1366,
+              "scrollX": 0
+            },
+            "paused": {
+              "innerWidth": 1366,
+              "docClientWidth": 1366,
+              "docScrollWidth": 1366,
+              "bodyClientWidth": 1366,
+              "bodyScrollWidth": 1366,
+              "scrollX": 0
+            },
+            "results": {
+              "innerWidth": 1366,
+              "docClientWidth": 1366,
+              "docScrollWidth": 1366,
+              "bodyClientWidth": 1366,
+              "bodyScrollWidth": 1366,
+              "scrollX": 0
+            }
+          },
+          {
+            "viewport": "390x844",
+            "brief": {
+              "innerWidth": 390,
+              "docClientWidth": 390,
+              "docScrollWidth": 390,
+              "bodyClientWidth": 390,
+              "bodyScrollWidth": 390,
+              "scrollX": 0
+            },
+            "playing": {
+              "innerWidth": 390,
+              "docClientWidth": 390,
+              "docScrollWidth": 390,
+              "bodyClientWidth": 390,
+              "bodyScrollWidth": 390,
+              "scrollX": 0
+            },
+            "paused": {
+              "innerWidth": 390,
+              "docClientWidth": 390,
+              "docScrollWidth": 390,
+              "bodyClientWidth": 390,
+              "bodyScrollWidth": 390,
+              "scrollX": 0
+            },
+            "results": {
+              "innerWidth": 390,
+              "docClientWidth": 390,
+              "docScrollWidth": 390,
+              "bodyClientWidth": 390,
+              "bodyScrollWidth": 390,
+              "scrollX": 0
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

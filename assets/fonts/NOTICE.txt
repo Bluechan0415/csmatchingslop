@@ -1,0 +1,13 @@
+Gear Drop bundles the following typefaces locally so the game works offline:
+
+  Barlow Condensed — Copyright 2017 The Barlow Project Authors
+  DM Sans          — Copyright 2014 The DM Sans Project Authors
+  JetBrains Mono   — Copyright 2020 The JetBrains Mono Project Authors
+
+All three are licensed under the SIL Open Font License, Version 1.1.
+License: https://openfontlicense.org
+
+Source families:
+  https://fonts.google.com/specimen/Barlow+Condensed
+  https://fonts.google.com/specimen/DM+Sans
+  https://fonts.google.com/specimen/JetBrains+Mono

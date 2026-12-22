@@ -1,0 +1,13 @@
+{
+  "name": "gear-drop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A fast 60-second drag-and-drop browser game: match iconic CS gear to its legendary owner.",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node tests/smoke.cjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.55.0"
+  }
+}
